@@ -5,13 +5,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountBalance
-import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.Phone
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -28,6 +21,11 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.vkeducation.presentation.screens.AppCardScreen
+import com.example.vkeducation.presentation.screens.AppListScreen
+import com.example.vkeducation.presentation.viewmodel.AppListEvent
+import com.example.vkeducation.presentation.viewmodel.AppListState
+import com.example.vkeducation.presentation.viewmodel.AppListViewModel
 import com.example.vkeducation.ui.theme.VkeducationTheme
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -59,7 +57,6 @@ fun AppNavigation(
 
     val state by viewModel.state.collectAsStateWithLifecycle()
 
-    // Обработка событий (snackbar)
     LaunchedEffect(Unit) {
         viewModel.events.collectLatest { event ->
             when (event) {
@@ -94,7 +91,7 @@ fun AppNavigation(
                         )
                     }
                     AppListState.Loading -> {
-                        // Можно показать прогресс, если нужно
+                        // Можно показать прогресс
                     }
                 }
             }

@@ -1,4 +1,4 @@
-package com.example.vkeducation
+package com.example.vkeducation.presentation.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -11,6 +11,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.vkeducation.domain.model.App
 
 @Composable
 fun AppCardScreen(app: App) {
@@ -22,9 +23,11 @@ fun AppCardScreen(app: App) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Icon(
-            imageVector = app.icon,
+            painter = painterResource(id = app.iconRes),
             contentDescription = null,
-            modifier = Modifier.size(120.dp)
+            modifier = Modifier
+                .size(120.dp)
+                .padding(bottom = 16.dp)
         )
 
         Text(
